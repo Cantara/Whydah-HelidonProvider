@@ -1,5 +1,5 @@
 kcp_version: "0.26"
-updated: "2026-06-20"
+updated: "2026-12-11"
 language: en
 license: "Apache-2.0"
 indexing: private
@@ -32,6 +32,46 @@ units:
     name: Helidon Configuration Binding
     type: component
     description: Helidon configuration binding for Whydah STS URL and application credentials.
+  - id: skill-security-provider-spi
+    name: "Skill: Security Provider SPI"
+    type: skill
+    description: How WhydahProvider plugs into Helidon's SynchronousProvider/AuthenticationProvider SPI and which AuthenticationResponse state each code path returns.
+    path: .claude/skills/whydah-helidon-security-provider-spi/SKILL.md
+  - id: skill-service-only-auth-scope
+    name: "Skill: Service-Only Auth Scope"
+    type: skill
+    description: Only ApplicationTokenId/service auth is implemented; user/JWT auth is an unbuilt roadmap item, and findServiceAuth() hardcodes consumer-specific scopes.
+    path: .claude/skills/whydah-helidon-service-only-auth-scope/SKILL.md
+  - id: skill-disabled-bypass-gotcha
+    name: "Skill: Disabled-Mode Bypass Gotcha"
+    type: skill
+    description: whydah_enabled=false (or unset) makes syncAuthenticate() succeed with stub subjects for every request - a full authentication bypass, not a deny.
+    path: .claude/skills/whydah-helidon-disabled-bypass-gotcha/SKILL.md
+  - id: skill-resource-authorization-pattern
+    name: "Skill: Resource Authorization Pattern"
+    type: skill
+    description: How a consuming resource actually secures an endpoint (@Authenticated + @RoleValidator.Roles), and why @RolesAllowed/@Authentication annotations are dead at runtime.
+    path: .claude/skills/whydah-helidon-resource-authorization-pattern/SKILL.md
+  - id: skill-config-resolution-order
+    name: "Skill: Config Resolution Order"
+    type: skill
+    description: Config-source precedence in ConfigUtils.dynamicConfig() and the README's wrong filename for the local override.
+    path: .claude/skills/whydah-helidon-config-resolution-order/SKILL.md
+  - id: skill-metrics-tag-bug
+    name: "Skill: Metrics Tag Bug"
+    type: skill
+    description: User-authentication Meters are registered with the same client=application tag as application-authentication Meters, instead of client=user.
+    path: .claude/skills/whydah-helidon-metrics-tag-bug/SKILL.md
+  - id: skill-testing-patterns
+    name: "Skill: Testing Patterns"
+    type: skill
+    description: The one real mock seam (WhydahApplicationClient) versus the one that's missing (WhydahProvider has no test constructor; WhydahProviderTest is an empty @Disabled stub).
+    path: .claude/skills/whydah-helidon-testing-patterns/SKILL.md
+  - id: skill-build-and-dependency-pattern
+    name: "Skill: Build and Dependency Pattern"
+    type: skill
+    description: Maven coordinates, parent POM, Cantara release/snapshot repos, Helidon/JDK version pins, and the three-file wiring a downstream app needs to consume this library.
+    path: .claude/skills/whydah-helidon-build-and-dependency-pattern/SKILL.md
 
 # Serving Endpoint Binding (KCP SPEC v0.26 §3.12): authoritative manifest URL
 # and authorized MCP representative. Ignored by pre-0.26 verifiers.
