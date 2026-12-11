@@ -55,9 +55,11 @@ skills that cover it:
 
 ## Test coverage honesty
 
-`WhydahProviderTest` is an empty, `@Disabled` stub — do not assume `syncAuthenticate()`, metrics,
-or config loading have any test coverage; none of that is actually exercised. The only real unit
-test in the repo is `WhydahApplicationClientTest`, and it covers only `findServiceAuth()`. See
+`WhydahProviderTest` is an empty, `@Disabled` stub — do not assume `syncAuthenticate()` or metrics
+have any test coverage; none of that is actually exercised. The only real unit test of
+`WhydahProvider`/`WhydahApplicationClient` business logic is `WhydahApplicationClientTest`, and it
+covers only `findServiceAuth()`. (`ConfigUtils.dynamicConfig()`'s precedence *is* covered, by
+`ConfigUtilsTest` — see `.claude/skills/whydah-helidon-config-resolution-order/SKILL.md`.) See
 `.claude/skills/whydah-helidon-testing-patterns/SKILL.md` before adding a test — it also explains
 the one mock seam that exists (and the one that's missing on `WhydahProvider`).
 

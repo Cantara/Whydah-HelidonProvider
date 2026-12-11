@@ -5,9 +5,12 @@ description: Explains the one working mock seam in Whydah-HelidonProvider — Wh
 
 # Testing patterns in Whydah-HelidonProvider
 
-This repo has exactly one real unit test for business logic
-(`WhydahApplicationClientTest`) and one empty, disabled placeholder
-(`WhydahProviderTest`). Before adding a test here, know which seam exists and
+This repo has exactly one real unit test for `WhydahProvider`/`WhydahApplicationClient`
+business logic (`WhydahApplicationClientTest`) and one empty, disabled placeholder
+(`WhydahProviderTest`). A third test file, `ConfigUtilsTest`, is real and passing too, but
+it only exercises `ConfigUtils.dynamicConfig()` directly (see the
+`whydah-helidon-config-resolution-order` skill) — it says nothing about `WhydahProvider` or
+`WhydahApplicationClient` themselves. Before adding a test here, know which seam exists and
 which doesn't.
 
 ## The one seam that exists: `WhydahApplicationClient`

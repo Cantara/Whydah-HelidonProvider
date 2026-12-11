@@ -51,10 +51,11 @@ As of this reading of `syncAuthenticate(...)`, only these meters are ever `.mark
 - `applicationAuthenticationOk` / `applicationAuthenticationFailed` (the `findServiceAuth` branch)
 
 `userAuthenticationOk` and `userAuthenticationFailed` are registered but **never marked anywhere
-in this class**. The class-level comment ("will support user-level authentication via JWT/UserToken
-in future versions") and the large commented-out block at the bottom of `syncAuthenticate` (lines
-~124-151, iterating `SecurityLevel`/`Authentication` annotations for a `SubjectType.USER` path)
-confirm user-token authentication was planned but isn't wired up in this version.
+in this class**. There is no class-level comment on `WhydahProvider` saying so — the evidence is
+the README's "What will be imlpemented later" section (JWT/UserToken validation listed as
+not-yet-built) plus the large commented-out block at the bottom of `syncAuthenticate` (lines
+~124-151, iterating `SecurityLevel`/`Authentication` annotations for a `SubjectType.USER` path),
+which together confirm user-token authentication was planned but isn't wired up in this version.
 
 **Implication for whoever adds that user-auth path later:** the moment someone starts calling
 `userAuthenticationOk.mark()` / `userAuthenticationFailed.mark()` from new code, those marks will
